@@ -1,0 +1,21 @@
+services:
+  team2-api:
+    build: .
+    container_name: team2-assignment3-api
+    ports:
+      - "5002:5002"
+    environment:
+      PORT: 5002
+      MONGODB_URI: mongodb://team2-mongo:27017/team2_lms
+      CLIENT_ORIGIN: http://localhost:5173
+    depends_on:
+      - team2-mongo
+  team2-mongo:
+    image: mongo:7
+    container_name: team2-assignment3-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - team2_mongo_data:/data/db
+volumes:
+  team2_mongo_data:
